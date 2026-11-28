@@ -122,6 +122,8 @@
     #pendidikan { --pola: linear-gradient(rgba(217, 154, 0, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(217, 154, 0, .16) 1px, transparent 1px); --ukuran: 44px 44px; --geser: 44px 88px; }
     #organisasi { --pola: linear-gradient(135deg, rgba(255, 196, 0, .22) 25%, transparent 25% 50%, rgba(255, 196, 0, .22) 50% 75%, transparent 75%); --ukuran: 44px 44px; --geser: 88px 0; }
     #prestasi { --pola: conic-gradient(rgba(255, 196, 0, .16) 25%, transparent 0 50%, rgba(255, 196, 0, .16) 0 75%, transparent 0); --ukuran: 64px 64px; --geser: 64px 128px; }
+    #materi1 { --pola: linear-gradient(rgba(217, 154, 0, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(217, 154, 0, .16) 1px, transparent 1px); --ukuran: 36px 36px; --geser: 36px 72px; }
+    #materi2 { --pola: radial-gradient(rgba(217, 154, 0, .3) 2px, transparent 2.6px); --ukuran: 28px 28px; --geser: 28px 56px; }
     #sosial { --pola: radial-gradient(rgba(217, 154, 0, .3) 3px, transparent 3.6px); --ukuran: 38px 38px; --geser: 38px 76px; }
 
     /* Partikel yang naik pelan-pelan (dibuat otomatis oleh JavaScript) */
@@ -203,6 +205,27 @@
     .prestasi-kartu:hover p, .prestasi-kartu:focus-visible p, .prestasi-kartu.aktif p { color: #f6e9b8; }
     .prestasi-kartu h3 { margin-bottom: .35rem; }
 
+    /* ---------- Halaman Materi 1 & 2 ---------- */
+    .materi { min-height: calc(100vh - 64px); display: flex; align-items: center; }
+    .materi .wadah { padding-block: .5rem; }
+    .materi-label { display: inline-block; padding: .1rem .85rem; margin-bottom: .8rem; background: var(--teks); color: var(--kuning); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .materi h2 { margin-bottom: 1.25rem; }
+    .materi-intro { max-width: 64ch; margin-bottom: 2rem; color: var(--teks); font-size: 1.05rem; line-height: 1.8; }
+    .materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+    .materi-kartu { padding: 1.5rem 1.4rem; background: var(--putih); border: 2px solid var(--kuning); border-radius: 18px; transition: transform .3s var(--ease), box-shadow .3s; }
+    .materi-kartu:hover { transform: translateY(-6px); box-shadow: -5px 6px 0 var(--kuning); }
+    .materi-kartu .nomor { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: .8rem; border-radius: 50%; background: var(--kuning); font-family: var(--font-judul); font-weight: 800; transition: transform .4s var(--ease); }
+    .materi-kartu:hover .nomor { transform: rotate(-12deg) scale(1.15); }
+    .materi-kartu h3 { margin-bottom: .35rem; font-family: var(--font-judul); font-size: 1.15rem; line-height: 1.3; }
+    .materi-kartu p { color: var(--teks); font-size: 1rem; }
+    .materi .chips { margin: -.75rem 0 1.75rem; }
+    .pemateri { margin-bottom: 1.25rem; font-weight: 600; }
+    .pemateri span { padding: 0 .25rem; background: linear-gradient(transparent 58%, var(--kuning) 58%); }
+    .materi .bar-label { color: var(--teks); font-weight: 500; }
+    .materi-sub { margin: 2.25rem 0 1rem; font-family: var(--font-judul); font-size: 1.3rem; line-height: 1.3; }
+    .materi .daftar-bio { margin-top: .5rem; }
+    .materi .tombol { margin-top: 2rem; }
+
     /* ---------- Section 6: Sosial media ---------- */
     .sosial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; }
     .sosial-kartu { position: relative; display: flex; flex-direction: column; gap: .2rem; padding: 1.75rem 1.5rem 1.5rem; background: var(--putih); border: 2px solid var(--kuning); border-radius: 20px; text-decoration: none; overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }
@@ -282,6 +305,8 @@
           <li><a href="#pendidikan">Pendidikan</a></li>
           <li><a href="#organisasi">Organisasi</a></li>
           <li><a href="#prestasi">Prestasi</a></li>
+          <li><a href="#materi1">Materi 1</a></li>
+          <li><a href="#materi2">Materi 2</a></li>
           <li><a href="#sosial">Sosial media</a></li>
         </ul>
       </nav>
@@ -369,7 +394,7 @@
             <div class="bar-isi" id="det-alamat"><div>
               <dl class="detail">
                 <div><dt>Jalan</dt><dd>Jl. sungai raya dalam</dd></div>
-                <div><dt>Kota</dt><dd>srikandi,srikandi 2</dd></div>
+                <div><dt>Komplek</dt><dd>srikandi,srikandi 2</dd></div>
                 <div><dt>Provinsi</dt><dd>kuburaya</dd></div>
                 <div><dt>Kode pos</dt><dd>78393</dd></div>
               </dl>
@@ -473,6 +498,49 @@
             <p>Tingkat daerah.</p>
             <div class="prestasi-gambar" aria-hidden="true"><span>🥈<small>prestasi-2.jpg</small></span><img src="kickboxing1.jpeg" alt="Foto Juara 2 Hackathon Nasional" onerror="this.remove()"></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN MATERI 1: TENTANG HMSI ================= -->
+    <section id="materi1" class="materi berlatar hidup" data-latar="titik">
+      <div class="wadah">
+        <span class="materi-label">Materi 1</span>
+        <h2>Tentang HMSI</h2>
+        <p class="pemateri">Pemateri: <span>Nabil Nur Fauzan &amp; Syukri Mar&rsquo;am S.Kom</span></p>
+        <p class="materi-intro">HMSI memiliki peran sebagai sarana yang komunikatif dan akomodatif dalam menghubungkan berbagai kebutuhan mahasiswa, baik dalam bidang akademik maupun non-akademik. Melalui organisasi ini, mahasiswa dapat memperoleh berbagai informasi dan kesempatan untuk mengembangkan kemampuan, salah satunya melalui penyampaian informasi mengenai kegiatan perlombaan, seminar, serta kegiatan mahasiswa lainnya.</p>
+        <ul class="daftar-bio" data-susun="kiri">
+          <li class="baris-bio">
+            <button class="bar-kepala" type="button" aria-expanded="false" aria-controls="det-visi">
+              <span class="ikon" aria-hidden="true">🎯</span>
+              <span class="bar-label">Visi dan Misi HMSI (klik untuk penjelasan)</span>
+              <span class="bar-nilai">Mewujudkan mahasiswa Sistem Informasi MIPA yang inovatif dan adaptif.</span>
+              <span class="panah" aria-hidden="true"></span>
+            </button>
+            <div class="bar-isi" id="det-visi"><div>
+              <div class="detail"><p>Visi tersebut menjadi landasan bagi HMSI dalam mendorong mahasiswa agar mampu mengembangkan kreativitas, menghasilkan ide-ide baru, serta menyesuaikan diri terhadap perkembangan teknologi dan lingkungan perkuliahan.</p></div>
+            </div></div>
+          </li>
+        </ul>
+        <a class="tombol" href="#materi2">Lanjut ke Materi 2 &rarr;</a>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN MATERI 2: MENGENAL SISTEM INFORMASI ================= -->
+    <section id="materi2" class="materi hidup" data-latar="gelembung">
+      <div class="wadah">
+        <span class="materi-label">Materi 2</span>
+        <h2>Mengenal Sistem Informasi</h2>
+        <p class="pemateri">Pemateri: <span>Devi Gusmita, S.Kom., M.Kom.</span></p>
+        <p class="materi-intro">Sistem Informasi merupakan bidang ilmu yang menggabungkan tiga komponen utama, yaitu teknologi, manajemen, dan bisnis. Ketiga komponen tersebut saling berkaitan dalam mendukung pengelolaan informasi dan membantu suatu organisasi atau perusahaan menjalankan proses bisnisnya dengan lebih efektif.</p>
+        <ul class="chips"><li>Teknologi</li><li>Manajemen</li><li>Bisnis</li></ul>
+        <p class="materi-intro">Dalam perkuliahan maupun lingkungan profesional, mahasiswa Sistem Informasi tidak hanya dituntut untuk memahami teknologi, tetapi juga perlu memiliki kemampuan berkomunikasi dan memahami kebutuhan dalam suatu organisasi. Selain memahami bidang keilmuan, etika dalam berkomunikasi juga menjadi hal penting yang perlu diterapkan di lingkungan perkuliahan. Mahasiswa harus memperhatikan sopan santun ketika menyampaikan pendapat, bertanya, maupun menghubungi dosen dan pihak lainnya.</p>
+        <h3 class="materi-sub">Hal yang perlu diperhatikan dalam berkomunikasi di lingkungan perkuliahan</h3>
+        <div class="materi-grid" data-susun="pop">
+          <article class="materi-kartu"><span class="nomor">1</span><h3>Menjaga Kesopanan</h3><p>Menggunakan bahasa yang baik dan sopan ketika menyampaikan pesan atau gagasan.</p></article>
+          <article class="materi-kartu"><span class="nomor">2</span><h3>Memperhatikan Waktu</h3><p>Menghubungi dosen atau pihak terkait pada waktu yang sesuai dengan jam kerja.</p></article>
+          <article class="materi-kartu"><span class="nomor">3</span><h3>Menyampaikan Tujuan dengan Jelas</h3><p>Menggunakan kalimat yang terstruktur agar maksud komunikasi mudah dipahami.</p></article>
+          <article class="materi-kartu"><span class="nomor">4</span><h3>Menghargai Lawan Bicara</h3><p>Mendengarkan dan menghargai pendapat orang lain ketika berkomunikasi.</p></article>
         </div>
       </div>
     </section>
